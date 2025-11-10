@@ -1,0 +1,93 @@
+﻿@model IEnumerable<UpdatesInCinemaTeciects.Models.ApplicationUser>
+
+@{
+    ViewData["Title"] = "Categories";
+}
+<div class="row">
+    <div class="display-6">@TempData["Success-Notification"]</div>
+</div>
+<div class="container mt-4">
+    <h2 class="mb-3 text-center">User List</h2>
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+    else if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+    <table class="table table-bordered table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th scope="col">Id</th>
+                <th scope="col">User Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">Email Confirmed</th>
+                <th scope="col">Status</th>
+                <th scope="col">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var user in Model)
+                {
+                    <tr>
+                        <td>@user.Id</td>
+                        <td>@user.UserName</td>
+                        <td>@user.Email</td>
+                            @if(!user.EmailConfirmed)
+                            {
+                                <td>
+                                    <span class="badge text-bg-danger">Not confirmed </span>
+                                </td>
+                            }
+                            else
+                            {
+                            <td>
+                                <span class="badge text-bg-success"> confirmed </span>
+                            </td>
+                            }
+                            @if(!user.LockoutEnabled)
+                            {
+                                <td>
+                                    <span class="badge text-bg-danger">Blocked </span>
+                                </td>
+                            }
+                            else
+                            {
+                            <td>
+                                <span class="badge text-bg-success"> Active </span>
+                            </td>
+                            }
+                        
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@user.Id" class="btn btn-sm btn-warning">Edit</a>
+                           @if(!user.LockoutEnabled)
+                            {
+                                <a asp-action="LockUnLock" asp-route-id="@user.Id" 
+                                class="btn btn-sm btn-success">Un Lock</a>
+                            }
+                            else
+                            {
+                                <a asp-action="LockUnLock" asp-route-id="@user.Id"
+                                   class="btn btn-sm btn-danger">Lock</a>
+                            }
+                        </td>
+                    </tr>
+
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="4" class="text-center text-muted">No user found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="mt-3 text-center">
+        <a asp-action="Create" class="btn btn-success">+ Add New User</a>
+    </div>
+</div>

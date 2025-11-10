@@ -1,0 +1,65 @@
+﻿@model ValidateOTPVM
+@{
+    ViewData["Title"] = "Validate OTP";
+}
+
+<div class="card overflow-hidden z-index-1">
+    <div class="card-body p-0">
+        <div class="row g-0 h-100">
+            <div class="col-md-5 text-center bg-card-gradient">
+                <div class="position-relative p-4 pt-md-5 pb-md-7 light">
+                    <div class="bg-holder bg-auth-card-shape"
+                         style="background-image:url(../../../assets/img/icons/spot-illustrations/half-circle.png);">
+                    </div>
+
+                    <div class="z-index-1 position-relative">
+                        <a class="link-light mb-4 font-sans-serif fs-4 d-inline-block fw-bolder"
+                           href="../../../index.html">falcon</a>
+                        <p class="opacity-75 text-white">
+                            Enter the verification code sent to your email.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-7 d-flex flex-center">
+                <div class="p-4 p-md-5 flex-grow-1">
+                    <div class="text-center text-md-start mb-4">
+                        <h4>Verify OTP Code</h4>
+                        <p class="text-600">Enter the 6-digit code below:</p>
+                    </div>
+
+                    <form asp-action="ValidateOtp" method="post" class="mb-3">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <input type="hidden" name="UserId" value="@Model.UserId" />
+                        <div class="mb-3">
+                            <label asp-for="OTP" class="form-label"></label>
+                            <input asp-for="OTP" class="form-control text-center fs-4"
+                                   maxlength="6" placeholder="------" />
+                            <span asp-validation-for="OTP" class="text-danger"></span>
+                        </div>
+
+                        <button class="btn btn-primary d-block w-100 mt-3" type="submit">
+                            Verify OTP
+                        </button>
+                    </form>
+
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success mt-3">@TempData["Success"]</div>
+                    }
+
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger mt-3">@TempData["Error"]</div>
+                    }
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,44 @@
+﻿@model Promotion
+@{
+    ViewData["Title"] = "Create Promotion";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container mt-4 text-light">
+    <h2>Create Promotion 🎟</h2>
+    <form asp-action="Create" method="post" class="mt-3">
+
+        <div class="mb-3">
+            <label class="form-label">Promo Code</label>
+            <input asp-for="Code" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Discount (%)</label>
+            <input asp-for="Descount" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Valid To</label>
+            <input asp-for="ValidTo" type="date" class="form-control" />
+        </div>
+
+        <div class="mb-3 form-check">
+            <input asp-for="Isvalid" class="form-check-input" />
+            <label class="form-check-label">Is Active?</label>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Max Using Count</label>
+            <input asp-for="MaxUsing" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Movie ID</label>
+            <input asp-for="MovieId" class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-success">Save ✅</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

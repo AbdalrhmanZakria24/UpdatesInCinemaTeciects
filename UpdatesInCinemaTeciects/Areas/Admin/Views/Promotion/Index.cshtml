@@ -1,0 +1,42 @@
+﻿@model IEnumerable<Promotion>
+@{
+    ViewData["Title"] = "Promotions";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-3">Promotion List 🎟</h2>
+
+    <a class="btn btn-primary mb-3" asp-action="Create">➕ Create New</a>
+
+    <table class="table table-bordered table-dark text-center">
+        <thead>
+            <tr>
+                <th>Code</th>
+                <th>Discount %</th>
+                <th>Valid To</th>
+                <th>Is Valid</th>
+                <th>Max Using</th>
+                <th>Movie Id</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Code</td>
+                    <td>@item.Descount %</td>
+                    <td>@item.ValidTo.ToShortDateString()</td>
+                    <td>@item.Isvalid</td>
+                    <td>@item.MaxUsing</td>
+                    <td>@item.MovieId</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Edit ✏</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Delete ❌</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

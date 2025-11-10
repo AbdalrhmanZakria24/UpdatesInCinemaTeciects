@@ -1,0 +1,15 @@
+﻿global using UpdatesInCinemaTeciects.Data;
+global using UpdatesInCinemaTeciects.Models;
+global using UpdatesInCinemaTeciects.Reposatory.IRepository;
+global using Microsoft.EntityFrameworkCore;
+global using System.Diagnostics;
+global using System.Linq.Expressions;
+global using System.Threading.Tasks;
+global using UpdatesInCinemaTeciects.ViewModel;
+global using UpdatesInCinemaTeciects.Serviece.IServiece;
+global using UpdatesInCinemaTeciects.UnitOfWork;
+global using Microsoft.AspNetCore.Mvc;
+global using Microsoft.AspNetCore.Identity;
+global using NuGet.Packaging.Signing;
+global using Microsoft.AspNetCore.Identity.UI.Services;
+global using Microsoft.VisualStudio.Web.CodeGenerators.Mvc.Templates.BlazorIdentity.Pages;

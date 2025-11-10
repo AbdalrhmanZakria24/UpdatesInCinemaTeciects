@@ -1,0 +1,100 @@
+﻿@model UpdatesInCinemaTeciects.ViewModel.MoviesVm
+@{
+    ViewData["Title"] = "Create Movie";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-center">🎬 Add New Movie</h2>
+
+    <form asp-action="Create" method="post" enctype="multipart/form-data" class="card shadow p-4">
+        <div class="row">
+            <!-- Movie Name -->
+            <div class="col-md-6 mb-3">
+                <label asp-for="Movie.Name" class="form-label">Movie Name</label>
+                <input asp-for="Movie.Name" class="form-control" placeholder="Enter movie name..." />
+                <span asp-validation-for="Movie.Name" class="text-danger"></span>
+            </div>
+
+            <!-- Title -->
+            <div class="col-md-6 mb-3">
+                <label asp-for="Movie.Title" class="form-label">Title</label>
+                <input asp-for="Movie.Title" class="form-control" placeholder="Enter title..." />
+                <span asp-validation-for="Movie.Title" class="text-danger"></span>
+            </div>
+
+            <!-- Price -->
+            <div class="col-md-6 mb-3">
+                <label asp-for="Movie.Price" class="form-label">Ticket Price</label>
+                <input asp-for="Movie.Price" type="number" step="0.01" class="form-control" placeholder="Enter price..." />
+                <span asp-validation-for="Movie.Price" class="text-danger"></span>
+            </div>
+
+            <!-- Status -->
+            <div class="col-md-6 mb-3 form-check form-switch">
+                <input asp-for="Movie.Status" class="form-check-input" />
+                <label asp-for="Movie.Status" class="form-check-label">Active Status</label>
+            </div>
+
+            <!-- Release Date -->
+            <div class="col-md-6 mb-3">
+                <label asp-for="Movie.DateTime" class="form-label">Release Date</label>
+                <input asp-for="Movie.DateTime" type="date" class="form-control" />
+                <span asp-validation-for="Movie.DateTime" class="text-danger"></span>
+            </div>
+
+            <!-- Category -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Category</label>
+                <select asp-for="Movie.CategoryId" class="form-select">
+                    <option value="">-- Select Category --</option>
+                    @foreach (var cat in Model.categories)
+                    {
+                        <option value="@cat.Id">@cat.Name</option>
+                    }
+                </select>
+                <span asp-validation-for="Movie.CategoryId" class="text-danger"></span>
+            </div>
+
+            <!-- Cinema -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Cinema</label>
+                <select asp-for="Movie.CinemaId" class="form-select">
+                    <option value="">-- Select Cinema --</option>
+                    @foreach (var c in Model.cinemas)
+                    {
+                        <option value="@c.Id">@c.Name</option>
+                    }
+                </select>
+                <span asp-validation-for="Movie.CinemaId" class="text-danger"></span>
+            </div>
+
+            <!-- Main Image -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Main Movie Image</label>
+                <input type="file" name="MainImg" class="form-control" accept="image/*" />
+            </div>
+
+            <!-- Sub Images -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Additional Images</label>
+                <input type="file" name="SupImg" multiple class="form-control" accept="image/*" />
+            </div>
+
+            <!-- Actor Images -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Actors Images</label>
+                <input type="file" name="Actors" multiple class="form-control" accept="image/*" />
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-success px-5">Save Movie</button>
+            <a asp-action="Index" class="btn btn-secondary px-4 ms-2">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,156 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Cinema Tickets</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <style>
+        body {
+            background: radial-gradient(circle at top, #002b5b, #000000);
+            font-family: 'Segoe UI', sans-serif;
+            color: #dce3f1;
+        }
+
+        nav.navbar {
+            background: #001a33;
+            padding: 12px 0;
+            border-bottom: 2px solid #0057b8;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            color: #4da8ff !important;
+        }
+
+        .nav-link {
+            color: #e0e7ff !important;
+            font-weight: 600;
+        }
+
+            .nav-link:hover {
+                color: #4da8ff !important;
+                text-shadow: 0px 0px 6px #007bff;
+            }
+
+        .btn-primary {
+            background-color: #0057b8;
+            border: none;
+        }
+
+            .btn-primary:hover {
+                background-color: #007bff;
+            }
+
+        .btn-outline-primary {
+            border-color: #007bff;
+            color: #ffffff;
+        }
+
+            .btn-outline-primary:hover {
+                background-color: #007bff;
+                color: white;
+            }
+
+        .btn-danger {
+            background-color: #8b0000 !important;
+            border: none;
+        }
+
+        footer {
+            background: #001a33;
+            text-align: center;
+            padding: 14px;
+            border-top: 2px solid #0057b8;
+            font-size: 14px;
+        }
+
+        .card {
+            border: none;
+            border-radius: 14px;
+            background: rgba(0, 40, 80, 0.4);
+            backdrop-filter: blur(8px);
+            color: #fff;
+            transition: 0.3s ease-in-out;
+        }
+
+            .card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0px 0px 15px #007bff;
+            }
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand fw-bold" asp-area="Customer" asp-controller="Home" asp-action="Index">
+                🎬 Cinema Tickets
+            </a>
+
+            <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav">
+                <span class="text-white">Menu</span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+
+                    <!-- 🛒 Cart Button -->
+                    <li class="nav-item me-3">
+                        <a asp-area="Customer" asp-controller="Cart" asp-action="Index"
+                           class="btn btn-outline-primary fw-bold">
+                            🛒 Cart
+                        </a>
+                    </li>
+
+                    @if (!User.Identity.IsAuthenticated)
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Identity/Account/Login">Login</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Identity/Account/Register">Register</a>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item me-3">
+                            <a asp-area="Identity" asp-controller="Profile" asp-action="Index"
+                               class="btn btn-primary fw-bold">
+                                Welcome @User.Identity.Name
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <form method="post" asp-area="Identity" asp-page="/Account/Logout" class="d-inline">
+                                <button type="submit" class="btn btn-danger fw-bold">
+                                    Logout
+                                </button>
+                            </form>
+                        </li>
+                    }
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+        @RenderBody()
+    </main>
+
+    <footer>
+        © @DateTime.Now.Year Cinema Tickets — All Rights Reserved 🎟️
+    </footer>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

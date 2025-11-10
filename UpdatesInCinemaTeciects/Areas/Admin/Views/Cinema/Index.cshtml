@@ -1,0 +1,63 @@
+﻿@model IEnumerable<UpdatesInCinemaTeciects.Models.Cinema>
+
+@{
+    ViewData["Title"] = "Cinemas";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Cinema List</h2>
+
+    <div class="text-end mb-3">
+        <a asp-action="Create" class="btn btn-success px-3">+ Add New Cinema</a>
+    </div>
+
+    <table class="table table-bordered table-striped table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Id</th>
+                <th>Cinema Name</th>
+                <th>Address</th>
+                <th>Status</th>
+                <th>Rate</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+               
+                foreach (var cinema in Model)
+                {
+                    <tr>
+                        <td>@cinema.Id</td>
+                        <td>@cinema.Name</td>
+                        <td>@cinema.Address</td>
+                        <td>
+                            @if (cinema.Status)
+                            {
+                                <span class="badge bg-success">Active</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Inactive</span>
+                            }
+                        </td>
+                        <td>@(cinema.Rate.HasValue? cinema.Rate.ToString() : "-")</td>
+                        
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@cinema.Id" class="btn btn-sm btn-warning">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@cinema.Id" class="btn btn-sm btn-danger">Delete</a>
+                        </td>
+                    </tr>
+                   
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="7" class="text-center text-muted">No cinemas found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

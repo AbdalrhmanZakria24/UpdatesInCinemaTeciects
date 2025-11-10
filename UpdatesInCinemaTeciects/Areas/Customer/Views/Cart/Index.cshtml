@@ -1,0 +1,121 @@
+﻿@model IEnumerable<UpdatesInCinemaTeciects.Models.Cart>
+
+@{
+    ViewData["Title"] = "Cart";
+    Layout = "~/Areas/Customer/Views/Shared/_CustomerLayout.cshtml";
+
+    decimal total = 0;
+}
+
+<div class="container py-5 text-light">
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info text-center fw-bold">
+            🛒 Your Cart is Empty!
+        </div>
+    }
+    else
+    {
+        <h1 class="fw-bold mb-4">🛍 Cart Items</h1>
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">@TempData["Success"]</div>
+        }
+        else if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">@TempData["Error"]</div>
+        }
+
+        @foreach (var item in Model)
+        {
+            total += (item.price * item.Count);
+
+
+            <div class="card bg-dark p-3 shadow-lg mb-3">
+                <div class="row align-items-center">
+
+                    <div class="col-md-3">
+                        <img src="~/assets/img/MovieMainImg/@item.Movie.MainImg"
+                             class="img-fluid rounded"
+                             alt="@item.Movie.Name" />
+                    </div>
+
+                    <div class="col-md-5">
+                        <h3>@item.Movie.Name 🎬</h3>
+                        <p class="text-info fw-bold">@item.Movie.Category?.Name</p>
+                        <p class="text-secondary">@item.Movie.Cinema?.Name</p>
+
+                        <label class="fw-bold">Tickets:</label>
+                        <div class="input-group w-50">
+                            <form asp-action="DecrementCount" method="post">
+                                <input type="hidden" name="id" value="@item.MovieId" />
+                                <button type="submit" class="btn btn-outline-light">-</button>
+                            </form>
+
+                            <input type="number" value="@item.Count" class="form-control text-center" readonly />
+
+                            <form asp-action="IncrementCount" method="post">
+                                <input type="hidden" name="id" value="@item.MovieId" />
+                                <button type="submit" class="btn btn-outline-light">+</button>
+                            </form>
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-4 text-end">
+                        <h4 class="fw-bold">
+                            @item.price EGP
+                        </h4>
+                        <a asp-action="Delete"
+                           asp-route-id="@item.MovieId"
+                           class="btn btn-danger fw-bold mt-3">Remove </a>
+                    </div>
+
+                </div>
+            </div>
+        }
+
+        <hr class="text-secondary" />
+
+        <div class="d-flex justify-content-between fw-bold fs-4">
+            <span>Total:</span>
+            <span>@total EGP</span>
+        </div>
+        <div class="mt-4">
+
+            <form asp-action="Index"  class="d-flex gap-2 justify-content-center">
+                <input type="text"
+                       name="promoCode"
+                       placeholder="Enter promo code"
+                       class="form-control w-50"
+                       autocomplete="off" />
+
+                <button type="submit" class="btn btn-primary fw-bold">
+                    Apply
+                </button>
+            </form>
+
+            @if (TempData["PromoError"] != null)
+            {
+                <div class="alert alert-danger mt-2 text-center">
+                    @TempData["PromoError"]
+                </div>
+            }
+
+            @if (TempData["PromoSuccess"] != null)
+            {
+                <div class="alert alert-success mt-2 text-center">
+                    @TempData["PromoSuccess"]
+                </div>
+            }
+        </div>
+
+        <div class="text-center mt-4">
+            <a class="btn btn-primary" href="@Url.Action("Checkout", "Cart", new { area = "Customer" })">
+                Checkout
+            </a>
+
+        </div>
+    }
+</div>

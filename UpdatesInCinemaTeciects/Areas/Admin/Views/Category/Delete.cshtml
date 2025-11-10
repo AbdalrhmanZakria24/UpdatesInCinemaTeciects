@@ -1,0 +1,27 @@
+﻿@model UpdatesInCinemaTeciects.Models.Category
+
+@{
+    ViewData["Title"] = "Delete Category";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4 text-danger">Delete Category</h2>
+
+    <div class="alert alert-warning w-75 mx-auto shadow p-4 rounded">
+        <h5>Are you sure you want to delete this category?</h5>
+        <hr />
+        <dl class="row">
+            <dt class="col-sm-3">Name:</dt>
+            <dd class="col-sm-9">@Model.Name</dd>
+
+            <dt class="col-sm-3">Description:</dt>
+            <dd class="col-sm-9">@Model.Description</dd>
+        </dl>
+
+        <form asp-action="Delete" method="post" class="text-center mt-4">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger px-4">Delete</button>
+            <a asp-action="Index" class="btn btn-secondary px-4 ms-2">Cancel</a>
+        </form>
+    </div>
+</div>
